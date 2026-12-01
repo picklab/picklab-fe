@@ -1,5 +1,5 @@
-// 백엔드 주소. 환경 변수가 없을 때의 기본값은 기존 코드와 같은 개발 서버 주소다.
-const DEFAULT_BACKEND_URL = 'http://161.153.21.86:8080';
+// 백엔드 주소. 환경 변수가 없을 때의 기본값은 백엔드 서버 도메인이다.
+const DEFAULT_BACKEND_URL = 'https://api.pick-lab.kr';
 
 /** 서버(route handler, 서버 컴포넌트)에서 백엔드를 호출할 때 쓴다. */
 export const BACKEND_URL = process.env.EXTERNAL_API_BASE_URL || DEFAULT_BACKEND_URL;
