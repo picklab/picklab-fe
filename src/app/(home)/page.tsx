@@ -10,6 +10,10 @@ import Link from "next/link";
 import Typography from "@/components/common/Typography";
 import { cookies } from "next/headers";
 import Search from "@/components/common/Field/Search";
+import type { Metadata } from "next";
+import { HOME_DESCRIPTION, HOME_TITLE, pageMetadata } from "@/constants/seo";
+
+export const metadata: Metadata = pageMetadata({ title: HOME_TITLE, description: HOME_DESCRIPTION, path: "/" });
 
 
 // 상수 정의

@@ -8,31 +8,16 @@ import GNBPC from "@/components/common/GNB/pc/GNB";
 import GNBMobile from "@/components/common/GNB/mobile/GNB";
 import Footer from "@/components/common/Footer/Footer";
 import { Providers } from "@/providers/providers";
+import { HOME_DESCRIPTION, HOME_TITLE, SITE_NAME, SITE_URL, pageMetadata } from "@/constants/seo";
 
+// 하위 페이지가 따로 정하지 않으면 홈 메타데이터를 쓴다. canonical은 페이지마다 달라 여기서 정하지 않는다.
 export const metadata: Metadata = {
+  ...pageMetadata({ title: HOME_TITLE, description: HOME_DESCRIPTION, path: "/" }),
+  alternates: undefined,
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "PickLab | 대외활동, 공모전, 교육, 세미나 탐색",
-    template: "%s | PickLab",
-  },
-  description: "대외활동, 강연·세미나, 교육, 공모전·해커톤 정보를 한 곳에서 탐색하는 PickLab입니다.",
-  openGraph: {
-    title: "PickLab | 대외활동, 공모전, 교육, 세미나 탐색",
-    description: "대외활동, 강연·세미나, 교육, 공모전·해커톤 정보를 한 곳에서 탐색하는 PickLab입니다.",
-    images: [
-      {
-        url: "/og-image.jpg",
-        alt: "PickLab 대표 이미지",
-      },
-    ],
-    type: "website",
-    locale: "ko_KR",
-    siteName: "PickLab",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "PickLab | 대외활동, 공모전, 교육, 세미나 탐색",
-    description: "대외활동, 강연·세미나, 교육, 공모전·해커톤 정보를 한 곳에서 탐색하는 PickLab입니다.",
-    images: ["/og-image.jpg"],
+    default: HOME_TITLE,
+    template: `%s | ${SITE_NAME}`,
   },
 };
 

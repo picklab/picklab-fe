@@ -1,3 +1,5 @@
+import { cache } from 'react';
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { cookies } from 'next/headers';
 import PcActivityDetailPage from './_components/PcActivityDetailPage';
@@ -6,6 +8,7 @@ import ActivityViewRecorder from './_components/ActivityViewRecorder';
 import type { ActivityCardItem } from '@/app/(home)/_components/constant';
 import { BACKEND_URL } from '@/config/backend';
 import { ACTIVITY_TYPE_LABELS } from '@/constants/activityType';
+import { SITE_NAME, pageMetadata } from '@/constants/seo';
 
 interface ActivityDetailPageProps {
   params: Promise<{ id: string }>;
@@ -155,7 +158,8 @@ function mapBackendDetailToActivity(raw: BackendActivityDetail): ActivityCardIte
   };
 }
 
-async function fetchActivityDetail(id: string): Promise<ActivityCardItem | null> {
+// 메타데이터와 화면이 같은 요청에서 상세를 한 번만 불러오도록 묶는다
+const fetchActivityDetail = cache(async (id: string): Promise<ActivityCardItem | null> => {
   try {
     const cookieStore = await cookies();
     const accessToken = cookieStore.get('accessToken')?.value;
@@ -172,6 +176,22 @@ async function fetchActivityDetail(id: string): Promise<ActivityCardItem | null>
   } catch {
     return null;
   }
+});
+
+export async function generateMetadata({ params }: ActivityDetailPageProps): Promise<Metadata> {
+  const { id } = await params;
+  const activity = await fetchActivityDetail(id);
+  if (!activity) return {};
+
+  const owner = activity.organizer ? `${activity.organizer}의 ` : '';
+  // 모집기간은 화면 표기(시작 ~ 마감, 상시모집 포함)를 그대로 쓰고 물결표 앞뒤 공백만 뺀다
+  const period = activity.registrationPeriod.replace(' ~ ', '~');
+  const periodText = period && period !== '-' ? ` 모집기간 ${period},` : '';
+  return pageMetadata({
+    title: `${activity.title} | ${activity.activityType} | ${SITE_NAME}`,
+    description: `${owner}${activity.title} 모집 정보.${periodText} 활동분야·모임지역·참여대상·관련직무와 혜택을 확인하고 참여자 만족도 평가, 한줄평, 합격 꿀팁 리뷰까지 살펴보세요.`,
+    path: `/activity/${id}`,
+  });
 }
 
 export default async function ActivityDetailPage({ params }: ActivityDetailPageProps) {

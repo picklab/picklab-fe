@@ -7,6 +7,10 @@ import type { ActivityCardItem } from '@/app/(home)/_components/constant';
 import type { MyReviewDetail, MyReviewItem } from '@/types/review.types';
 import { BACKEND_URL } from '@/config/backend';
 import { ACTIVITY_TYPE_LABELS } from '@/constants/activityType';
+import type { Metadata } from 'next';
+import { NO_INDEX_METADATA } from '@/constants/seo';
+
+export const metadata: Metadata = NO_INDEX_METADATA;
 
 interface ReviewWritePageProps {
   params: Promise<{ id: string }>;
